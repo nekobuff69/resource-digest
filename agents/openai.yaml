@@ -1,0 +1,6 @@
+interface:
+  display_name: Resource Digest
+  short_description: Turn video and podcast transcripts into verified resource digests
+  default_prompt: "Digest this video into a verified resource list — every book, track, film and venue it mentions, timestamped, with canonical links: "
+policy:
+  allow_implicit_invocation: true

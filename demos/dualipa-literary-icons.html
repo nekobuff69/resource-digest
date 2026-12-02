@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>涂鸦读书会 — Dua Lipa 书单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gochi+Hand&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --paper: #FBF6E9; --ink: #2E2A24; --crayon: #E4572E; --sky: #2D9CDB;
+    --sun: #FFC53D; --leaf: #3FBF6F; --pink: #F67280;
+    --hand: "Caveat", cursive; --gochi: "Gochi Hand", cursive; --body: "Nunito", sans-serif;
+    --wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  }
+  body { background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.6;
+    background-image: radial-gradient(rgba(46,42,36,.05) 1px, transparent 1px); background-size: 22px 22px; }
+  a { color: inherit; }
+
+  /* tape + wobble helpers */
+  .tape { position: absolute; width: 92px; height: 26px; background: rgba(255,197,61,.75);
+    box-shadow: inset 0 0 0 1px rgba(46,42,36,.12); z-index: 3; }
+  .tape.l { top: -13px; left: 22px; transform: rotate(-6deg); }
+  .tape.r { top: -13px; right: 22px; transform: rotate(5deg); }
+
+  header { max-width: 860px; margin: 0 auto; padding: 54px 22px 8px; position: relative; text-align: center; }
+  .stamp { display: inline-block; font-family: var(--hand); font-size: 20px; color: var(--crayon);
+    border: 3px solid var(--crayon); border-radius: var(--wobble); padding: 3px 22px; transform: rotate(-2deg); margin-bottom: 16px; }
+  h1 { font-family: var(--gochi); font-size: clamp(42px, 8vw, 78px); line-height: 1.08; letter-spacing: .01em; }
+  h1 .hl { background: linear-gradient(transparent 58%, rgba(255,197,61,.85) 58%); padding: 0 4px; }
+  h1 .crayon { color: var(--crayon); }
+  .scribble { display: block; margin: 14px auto 0; }
+  .dek { margin-top: 14px; font-size: 15.5px; color: #55504A; max-width: 56ch; margin-left: auto; margin-right: auto; }
+  .stats { margin-top: 18px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+  .stat { font-family: var(--hand); font-size: 18px; font-weight: 700; padding: 4px 16px; border: 2.5px solid var(--ink);
+    border-radius: var(--wobble); background: #fff; transform: rotate(-1deg); }
+  .stat:nth-child(2) { transform: rotate(1.4deg); background: #FFF3D6; }
+  .stat:nth-child(3) { transform: rotate(-.6deg); background: #E8F6FD; }
+  .stat:nth-child(4) { transform: rotate(2deg); background: #EAF9F0; }
+
+  main { max-width: 860px; margin: 0 auto; padding: 26px 22px 70px; }
+
+  /* sticker filter tabs */
+  .filters { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .tab { font-family: var(--gochi); font-size: 17px; padding: 7px 22px; border: 3px solid var(--ink); background: #fff;
+    border-radius: var(--wobble); cursor: pointer; transform: rotate(-1deg); transition: transform .15s, background .15s; box-shadow: 3px 3px 0 var(--ink); }
+  .tab:nth-child(3) { transform: rotate(1.2deg); }
+  .tab:nth-child(4) { transform: rotate(-1.6deg); }
+  .tab:hover { transform: translateY(-3px) rotate(0deg); }
+  .tab.on { background: var(--sun); box-shadow: 3px 3px 0 var(--crayon); border-color: var(--crayon); }
+  .count { font-family: var(--hand); font-size: 18px; color: var(--crayon); font-weight: 700; margin-left: 6px; }
+
+  /* card list */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 30px 24px; margin-top: 30px; }
+  .card { position: relative; background: #fff; border: 3.5px solid var(--ink); border-radius: var(--wobble);
+    padding: 16px 16px 18px; transition: transform .18s, box-shadow .18s; box-shadow: 5px 5px 0 rgba(46,42,36,.9); }
+  .card:nth-child(odd) { transform: rotate(-1.1deg); }
+  .card:nth-child(even) { transform: rotate(1deg); }
+  .card:hover { transform: rotate(0) translateY(-5px) scale(1.015); box-shadow: 8px 9px 0 rgba(228,87,46,.85); z-index: 4; }
+  .num { position: absolute; top: -14px; left: -12px; width: 34px; height: 34px; background: var(--crayon); color: #fff;
+    font-family: var(--gochi); font-size: 18px; display: flex; align-items: center; justify-content: center;
+    border: 3px solid var(--ink); border-radius: 50%; transform: rotate(-8deg); z-index: 5; }
+  .shot { position: relative; margin-bottom: 12px; }
+  .shot img, .shot .none { display: block; width: 100%; aspect-ratio: 2/3; object-fit: cover; border: 3px solid var(--ink); background: #FFF3D6; }
+  .shot .none { display: flex; align-items: center; justify-content: center; font-family: var(--hand); font-size: 19px; color: #9A8F7E; text-align: center; padding: 10px; }
+  .ts { position: absolute; bottom: 8px; right: 8px; font-family: var(--gochi); font-size: 15px; background: var(--sun);
+    border: 2.5px solid var(--ink); padding: 2px 10px; text-decoration: none; transform: rotate(-3deg); }
+  .ts:hover { background: var(--pink); color: #fff; }
+  .card h2 { font-family: var(--gochi); font-size: 23px; line-height: 1.15; }
+  .card h2 a { text-decoration: none; border-bottom: 3px solid var(--sun); }
+  .card h2 a:hover { border-color: var(--crayon); color: var(--crayon); }
+  .attrs { font-family: var(--hand); font-size: 17px; font-weight: 700; color: var(--sky); margin-top: 4px; }
+  .hook { font-size: 14px; color: #4A453E; margin-top: 7px; }
+  .kind { display: inline-block; margin-top: 10px; font-family: var(--gochi); font-size: 13px; padding: 2px 12px;
+    border: 2.5px solid var(--ink); border-radius: var(--wobble); background: #EAF9F0; transform: rotate(-2deg); }
+  .kind.fig { background: #FDE8EC; }
+
+  /* notes after — sticky note style */
+  .after { margin-top: 60px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 34px; }
+  .sticky { position: relative; padding: 34px 22px 24px; border: 3px solid var(--ink); background: #FFF3D6;
+    box-shadow: 6px 6px 0 rgba(46,42,36,.85); }
+  .sticky:nth-child(2) { background: #E8F6FD; transform: rotate(-.7deg); }
+  .sticky:nth-child(3) { background: #fff; transform: rotate(.6deg); grid-column: 1 / -1; }
+  .sticky h3 { font-family: var(--gochi); font-size: 24px; margin-bottom: 10px; color: var(--crayon); }
+  .sticky ul { list-style: none; font-size: 14px; }
+  .sticky li { padding: 7px 0 7px 22px; position: relative; border-bottom: 2px dotted rgba(46,42,36,.28); }
+  .sticky li:last-child { border: none; }
+  .sticky li::before { content: "★"; position: absolute; left: 0; color: var(--crayon); }
+  .sticky li b { font-weight: 800; }
+  .memo li::before { content: "✎"; color: var(--sky); }
+  .sources { columns: 2; column-gap: 30px; font-size: 12.5px; color: #55504A; }
+  .sources li { padding: 3px 0; break-inside: avoid; list-style: none; }
+  .sources a { color: var(--crayon); text-decoration: none; word-break: break-all; }
+  .sources a:hover { text-decoration: underline; }
+  footer { max-width: 860px; margin: 0 auto; padding: 10px 22px 44px; text-align: center;
+    font-family: var(--hand); font-size: 18px; color: #8A7F70; }
+  @media (max-width: 560px) { .sources { columns: 1; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="stamp">i-D 快问快答 · 2026-10-27</div>
+  <h1>Dua Lipa 的 <span class="hl">14 本</span><br><span class="crayon">文学清单</span></h1>
+  <svg class="scribble" width="220" height="14" viewBox="0 0 220 14" fill="none">
+    <path d="M4 9 C 40 2, 70 13, 105 7 S 175 3, 216 8" stroke="#E4572E" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <p class="dek">7 分 52 秒的快问快答，她逐题交出影响自己最深的书。每项都经目录核验——过程写在最后一页，清单这页只有内容。</p>
+  <div class="stats">
+    <span class="stat">14 items</span>
+    <span class="stat">14 verified</span>
+    <span class="stat">30 links ✓</span>
+    <span class="stat">0 ambiguous</span>
+  </div>
+</header>
+
+<main>
+  <div class="filters">
+    <button class="tab on" data-f="all">全部</button>
+    <button class="tab" data-f="book">书籍</button>
+    <button class="tab" data-f="figure">人物</button>
+    <span class="count" id="count">14 张卡</span>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="after">
+    <section class="sticky">
+      <h3>侧记 Side Notes</h3>
+      <ul>
+        <li><b>Goodreads</b> [0:48] — 她不用，改用笔记 App 按月记读书</li>
+        <li><b>Callum &amp; Sephy</b> [4:14] — Noughts and Crosses 的恋人组合，见 #10</li>
+        <li><b>来自视频简介</b>（无时间戳）：London Literature Festival · Southbank Centre（guest curation，至 11-01）；Service95 Book Club（见 #12）</li>
+      </ul>
+    </section>
+
+    <section class="sticky memo">
+      <h3>核验手记 Verification Memo</h3>
+      <ul>
+        <li><b>Census:</b> verified 14 · probable 0 · ambiguous 0 · rejected 0 — 30 条链接实测 200</li>
+        <li><b>ASR 更正 ×2:</b> 「Sara Win Williams」→ Sarah Wynn-Williams（#5）；「John Baptiste Tlale Mayo」→ Jean-Baptiste Del Amo（#12）</li>
+        <li><b>补全 ×1:</b> Handmaid's Tale 作者 Atwood 由核验补全（#8）</li>
+        <li><b>未决冲突:</b> Noughts and Crosses 起年 — Wikipedia 2001 vs OpenLibrary 1998（#10）</li>
+        <li><b>同名排除:</b> 1984（年份）、Say Nothing（歌曲）、Martyr!（词义）…</li>
+        <li><b>Not checked:</b> 版本价格、影视权属声明、主观评价、节日日程</li>
+      </ul>
+    </section>
+
+    <section class="sticky">
+      <h3>Sources</h3>
+      <ol class="sources" id="sources"></ol>
+    </section>
+  </div>
+</main>
+
+<footer>— 涂鸦读书会 · 核心清单优先，笔记垫底 —</footer>
+
+<script>
+const YT = "https://www.youtube.com/watch?v=y0Ro5UmLUq0&t=";
+const ITEMS = [
+ {n:"George Orwell",t:"1:46",s:106,k:"figure",a:"英国作家 · 1903–1950",h:"她最想请喝酒的作家：「必须挖开他的脑子」",img:"https://commons.wikimedia.org/wiki/Special:FilePath/George_Orwell_press_photo.jpg?width=400",u:"https://www.wikidata.org/wiki/Q3335"},
+ {n:"1984",t:"1:51",s:111,k:"book",a:"novel · George Orwell · 1949",h:"「blows my mind」",img:"https://commons.wikimedia.org/wiki/Special:FilePath/1984_first_edition_cover.jpg?width=400",u:"https://www.wikidata.org/wiki/Q208460"},
+ {n:"Elena Ferrante",t:"2:02",s:122,k:"figure",a:"意大利匿名作家",h:"「去那不勒斯就读她」，旅行与阅读绑定",img:"",u:"https://www.wikidata.org/wiki/Q368127"},
+ {n:"Say Nothing",t:"2:23",s:143,k:"book",a:"non-fiction · Patrick Radden Keefe · 2018",h:"假期啃的大部头，「有大把时间才刚好」",img:"https://en.wikipedia.org/wiki/Special:FilePath/Say_Nothing_(Patrick_Radden_Keefe).png?width=400",u:"https://www.wikidata.org/wiki/Q85799870"},
+ {n:"Careless People",t:"2:31",s:151,k:"book",a:"memoir · Sarah Wynn-Williams · 2025",h:"前 Facebook 总监写 Meta 内幕，海滩读完的厚书",img:"https://en.wikipedia.org/wiki/Special:FilePath/Careless_People_Cover_2025.jpg?width=400",u:"https://www.wikidata.org/wiki/Q133305848"},
+ {n:"Normal People",t:"2:48",s:168,k:"book",a:"novel · Sally Rooney · 2018",h:"改编剧样板：「人物和我脑中一模一样」",img:"https://en.wikipedia.org/wiki/Special:FilePath/Normal_People_(Rooney_novel).png?width=400",u:"https://www.wikidata.org/wiki/Q55360383"},
+ {n:"Never Let Me Go",t:"2:57",s:177,k:"book",a:"novel · Kazuo Ishiguro · 2005",h:"书与改编双提",img:"https://en.wikipedia.org/wiki/Special:FilePath/Never_Let_Me_Go_(First-edition_cover).jpg?width=400",u:"https://www.wikidata.org/wiki/Q951587"},
+ {n:"The Handmaid's Tale",t:"3:02",s:182,k:"book",a:"novel · Margaret Atwood · 1985",h:"「书和剧都着迷」",img:"https://en.wikipedia.org/wiki/Special:FilePath/TheHandmaidsTale(1stEd).jpg?width=400",u:"https://www.wikidata.org/wiki/Q1541914"},
+ {n:"Bad Feminist",t:"3:24",s:204,k:"book",a:"essays · Roxane Gay · 2014",h:"「最被一本书理解」之选",img:"https://en.wikipedia.org/wiki/Special:FilePath/Bad_Feminist.jpg?width=400",u:"https://www.wikidata.org/wiki/Q20311972"},
+ {n:"Noughts and Crosses",t:"3:51",s:231,k:"book",a:"YA 系列 · Malorie Blackman",h:"童年定义之书；角色 Callum & Sephy",img:"https://covers.openlibrary.org/b/id/367267-M.jpg",u:"https://en.wikipedia.org/wiki/Noughts_%26_Crosses_(novel_series)"},
+ {n:"Martyr!",t:"4:21",s:261,k:"book",a:"novel · Kaveh Akbar · 2024",h:"好友硬塞：「你必须读」",img:"https://en.wikipedia.org/wiki/Special:FilePath/Martyr!_(Kaveh_Akbar_novel).jpeg?width=400",u:"https://en.wikipedia.org/wiki/Martyr!"},
+ {n:"The Son of Man",t:"4:53",s:293,k:"book",a:"novel · Jean-Baptiste Del Amo · 2024",h:"「只可能以书的形态存在」，读书会选书",img:"",u:"https://www.service95.com/books/the-son-of-man-jean-baptiste-del-amo"},
+ {n:"One Hundred Years of Solitude",t:"5:11",s:311,k:"book",a:"novel · Gabriel García Márquez · 1967",h:"朋友所赠初版，「拿到手里才懂初版的魔法」",img:"https://en.wikipedia.org/wiki/Special:FilePath/Cien_a%C3%B1os_de_soledad_(book_cover,_1967).jpg?width=400",u:"https://www.wikidata.org/wiki/Q178869"},
+ {n:"A Little Life",t:"7:02",s:422,k:"book",a:"novel · Hanya Yanagihara · 2015",h:"「心碎但美丽」，苦难里缠着爱情故事",img:"https://en.wikipedia.org/wiki/Special:FilePath/A_Little_LIfe.jpg?width=400",u:"https://www.wikidata.org/wiki/Q20709044"}
+];
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/'/g,"&#39;");
+const wrap = document.getElementById("cards");
+function render(f) {
+  const shown = ITEMS.filter(i => f==="all" || i.k===f);
+  wrap.innerHTML = shown.map(i => {
+    const idx = ITEMS.indexOf(i) + 1;
+    const shot = i.img
+      ? `<img src="${i.img}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;none&quot;>没找到封面</div>'">`
+      : `<div class="none">没找到封面</div>`;
+    return `<article class="card">
+      <span class="num">${idx}</span>
+      <div class="shot">${shot}<a class="ts" href="${YT}${i.s}s" target="_blank" rel="noopener">${i.t}</a></div>
+      <h2><a href="${i.u}" target="_blank" rel="noopener">${esc(i.n)}</a></h2>
+      <div class="attrs">${esc(i.a)}</div>
+      <div class="hook">${esc(i.h)}</div>
+      <span class="kind ${i.k==="figure"?"fig":""}">${i.k==="book"?"书籍 book":"人物 figure"}</span>
+    </article>`;
+  }).join("");
+  document.getElementById("count").textContent = `${shown.length} 张卡`;
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("on"));
+  t.classList.add("on"); render(t.dataset.f);
+}));
+render("all");
+
+document.getElementById("sources").innerHTML = ITEMS.map((i, k) =>
+  `<li>[${k+1}] <a href="${i.u}" target="_blank" rel="noopener">${i.u.replace(/^https?:\/\//,"")}</a></li>`).join("");
+</script>
+</body>
+</html>
