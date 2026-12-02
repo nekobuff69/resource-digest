@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>涂鸦读书会 — Dua Lipa 书单</title>
+<title>Doodle Book Club — Dua Lipa's Reading List</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gochi+Hand&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -101,12 +101,12 @@
 <body>
 
 <header>
-  <div class="stamp">i-D 快问快答 · 2026-10-27</div>
-  <h1>Dua Lipa 的 <span class="hl">14 本</span><br><span class="crayon">文学清单</span></h1>
+  <div class="stamp">i-D Rapid-Fire Q&amp;A · 2026-10-27</div>
+  <h1>Dua Lipa's <span class="hl">14-Book</span><br><span class="crayon">Literary List</span></h1>
   <svg class="scribble" width="220" height="14" viewBox="0 0 220 14" fill="none">
     <path d="M4 9 C 40 2, 70 13, 105 7 S 175 3, 216 8" stroke="#E4572E" stroke-width="4" stroke-linecap="round"/>
   </svg>
-  <p class="dek">7 分 52 秒的快问快答，她逐题交出影响自己最深的书。每项都经目录核验——过程写在最后一页，清单这页只有内容。</p>
+  <p class="dek">A 7-minute-52-second rapid-fire Q&amp;A in which she hands over, question by question, the books that influenced her most. Every entry was checked against its catalogue record — the working notes are on the last page; this page is the list itself.</p>
   <div class="stats">
     <span class="stat">14 items</span>
     <span class="stat">14 verified</span>
@@ -117,33 +117,33 @@
 
 <main>
   <div class="filters">
-    <button class="tab on" data-f="all">全部</button>
-    <button class="tab" data-f="book">书籍</button>
-    <button class="tab" data-f="figure">人物</button>
-    <span class="count" id="count">14 张卡</span>
+    <button class="tab on" data-f="all">All</button>
+    <button class="tab" data-f="book">Books</button>
+    <button class="tab" data-f="figure">Figures</button>
+    <span class="count" id="count">14 cards</span>
   </div>
 
   <div class="cards" id="cards"></div>
 
   <div class="after">
     <section class="sticky">
-      <h3>侧记 Side Notes</h3>
+      <h3>Side Notes</h3>
       <ul>
-        <li><b>Goodreads</b> [0:48] — 她不用，改用笔记 App 按月记读书</li>
-        <li><b>Callum &amp; Sephy</b> [4:14] — Noughts and Crosses 的恋人组合，见 #10</li>
-        <li><b>来自视频简介</b>（无时间戳）：London Literature Festival · Southbank Centre（guest curation，至 11-01）；Service95 Book Club（见 #12）</li>
+        <li><b>Goodreads</b> [0:48] — she doesn't use it; she keeps a monthly reading log in a notes app instead</li>
+        <li><b>Callum &amp; Sephy</b> [4:14] — the couple from Noughts and Crosses, see #10</li>
+        <li><b>From the video description</b> (no timestamp): London Literature Festival · Southbank Centre (guest curation, runs to 11-01); Service95 Book Club (see #12)</li>
       </ul>
     </section>
 
     <section class="sticky memo">
-      <h3>核验手记 Verification Memo</h3>
+      <h3>Verification Memo</h3>
       <ul>
-        <li><b>Census:</b> verified 14 · probable 0 · ambiguous 0 · rejected 0 — 30 条链接实测 200</li>
-        <li><b>ASR 更正 ×2:</b> 「Sara Win Williams」→ Sarah Wynn-Williams（#5）；「John Baptiste Tlale Mayo」→ Jean-Baptiste Del Amo（#12）</li>
-        <li><b>补全 ×1:</b> Handmaid's Tale 作者 Atwood 由核验补全（#8）</li>
-        <li><b>未决冲突:</b> Noughts and Crosses 起年 — Wikipedia 2001 vs OpenLibrary 1998（#10）</li>
-        <li><b>同名排除:</b> 1984（年份）、Say Nothing（歌曲）、Martyr!（词义）…</li>
-        <li><b>Not checked:</b> 版本价格、影视权属声明、主观评价、节日日程</li>
+        <li><b>Census:</b> verified 14 · probable 0 · ambiguous 0 · rejected 0 — all 30 links tested 200</li>
+        <li><b>ASR corrections ×2:</b> “Sara Win Williams” transcribed as Sarah Wynn-Williams (#5); “John Baptiste Tlale Mayo” transcribed as Jean-Baptiste Del Amo (#12)</li>
+        <li><b>Filled in ×1:</b> The Handmaid's Tale author Atwood completed during verification (#8)</li>
+        <li><b>Unresolved conflict:</b> Noughts and Crosses start year — Wikipedia 2001 vs OpenLibrary 1998 (#10)</li>
+        <li><b>Same-name exclusions:</b> 1984 (a year), Say Nothing (a song), Martyr! (a word)…</li>
+        <li><b>Not checked:</b> edition prices, film/TV rights statements, subjective opinions, festival schedules</li>
       </ul>
     </section>
 
@@ -154,25 +154,25 @@
   </div>
 </main>
 
-<footer>— 涂鸦读书会 · 核心清单优先，笔记垫底 —</footer>
+<footer>— Doodle Book Club · core list first, notes at the bottom —</footer>
 
 <script>
 const YT = "https://www.youtube.com/watch?v=y0Ro5UmLUq0&t=";
 const ITEMS = [
- {n:"George Orwell",t:"1:46",s:106,k:"figure",a:"英国作家 · 1903–1950",h:"她最想请喝酒的作家：「必须挖开他的脑子」",img:"https://commons.wikimedia.org/wiki/Special:FilePath/George_Orwell_press_photo.jpg?width=400",u:"https://www.wikidata.org/wiki/Q3335"},
- {n:"1984",t:"1:51",s:111,k:"book",a:"novel · George Orwell · 1949",h:"「blows my mind」",img:"https://commons.wikimedia.org/wiki/Special:FilePath/1984_first_edition_cover.jpg?width=400",u:"https://www.wikidata.org/wiki/Q208460"},
- {n:"Elena Ferrante",t:"2:02",s:122,k:"figure",a:"意大利匿名作家",h:"「去那不勒斯就读她」，旅行与阅读绑定",img:"",u:"https://www.wikidata.org/wiki/Q368127"},
- {n:"Say Nothing",t:"2:23",s:143,k:"book",a:"non-fiction · Patrick Radden Keefe · 2018",h:"假期啃的大部头，「有大把时间才刚好」",img:"https://en.wikipedia.org/wiki/Special:FilePath/Say_Nothing_(Patrick_Radden_Keefe).png?width=400",u:"https://www.wikidata.org/wiki/Q85799870"},
- {n:"Careless People",t:"2:31",s:151,k:"book",a:"memoir · Sarah Wynn-Williams · 2025",h:"前 Facebook 总监写 Meta 内幕，海滩读完的厚书",img:"https://en.wikipedia.org/wiki/Special:FilePath/Careless_People_Cover_2025.jpg?width=400",u:"https://www.wikidata.org/wiki/Q133305848"},
- {n:"Normal People",t:"2:48",s:168,k:"book",a:"novel · Sally Rooney · 2018",h:"改编剧样板：「人物和我脑中一模一样」",img:"https://en.wikipedia.org/wiki/Special:FilePath/Normal_People_(Rooney_novel).png?width=400",u:"https://www.wikidata.org/wiki/Q55360383"},
- {n:"Never Let Me Go",t:"2:57",s:177,k:"book",a:"novel · Kazuo Ishiguro · 2005",h:"书与改编双提",img:"https://en.wikipedia.org/wiki/Special:FilePath/Never_Let_Me_Go_(First-edition_cover).jpg?width=400",u:"https://www.wikidata.org/wiki/Q951587"},
- {n:"The Handmaid's Tale",t:"3:02",s:182,k:"book",a:"novel · Margaret Atwood · 1985",h:"「书和剧都着迷」",img:"https://en.wikipedia.org/wiki/Special:FilePath/TheHandmaidsTale(1stEd).jpg?width=400",u:"https://www.wikidata.org/wiki/Q1541914"},
- {n:"Bad Feminist",t:"3:24",s:204,k:"book",a:"essays · Roxane Gay · 2014",h:"「最被一本书理解」之选",img:"https://en.wikipedia.org/wiki/Special:FilePath/Bad_Feminist.jpg?width=400",u:"https://www.wikidata.org/wiki/Q20311972"},
- {n:"Noughts and Crosses",t:"3:51",s:231,k:"book",a:"YA 系列 · Malorie Blackman",h:"童年定义之书；角色 Callum & Sephy",img:"https://covers.openlibrary.org/b/id/367267-M.jpg",u:"https://en.wikipedia.org/wiki/Noughts_%26_Crosses_(novel_series)"},
- {n:"Martyr!",t:"4:21",s:261,k:"book",a:"novel · Kaveh Akbar · 2024",h:"好友硬塞：「你必须读」",img:"https://en.wikipedia.org/wiki/Special:FilePath/Martyr!_(Kaveh_Akbar_novel).jpeg?width=400",u:"https://en.wikipedia.org/wiki/Martyr!"},
- {n:"The Son of Man",t:"4:53",s:293,k:"book",a:"novel · Jean-Baptiste Del Amo · 2024",h:"「只可能以书的形态存在」，读书会选书",img:"",u:"https://www.service95.com/books/the-son-of-man-jean-baptiste-del-amo"},
- {n:"One Hundred Years of Solitude",t:"5:11",s:311,k:"book",a:"novel · Gabriel García Márquez · 1967",h:"朋友所赠初版，「拿到手里才懂初版的魔法」",img:"https://en.wikipedia.org/wiki/Special:FilePath/Cien_a%C3%B1os_de_soledad_(book_cover,_1967).jpg?width=400",u:"https://www.wikidata.org/wiki/Q178869"},
- {n:"A Little Life",t:"7:02",s:422,k:"book",a:"novel · Hanya Yanagihara · 2015",h:"「心碎但美丽」，苦难里缠着爱情故事",img:"https://en.wikipedia.org/wiki/Special:FilePath/A_Little_LIfe.jpg?width=400",u:"https://www.wikidata.org/wiki/Q20709044"}
+ {n:"George Orwell",t:"1:46",s:106,k:"figure",a:"English writer · 1903–1950",h:"The writer she'd most like to share a drink with: “you'd have to crack open his brain”",img:"assets/dualipa-george-orwell.jpg",u:"https://www.wikidata.org/wiki/Q3335"},
+ {n:"1984",t:"1:51",s:111,k:"book",a:"novel · George Orwell · 1949",h:"“blows my mind”",img:"assets/dualipa-1984-cover.jpg",u:"https://www.wikidata.org/wiki/Q208460"},
+ {n:"Elena Ferrante",t:"2:02",s:122,k:"figure",a:"anonymous Italian writer",h:"“read her when you go to Naples” — travel and reading bound together",img:"",u:"https://www.wikidata.org/wiki/Q368127"},
+ {n:"Say Nothing",t:"2:23",s:143,k:"book",a:"non-fiction · Patrick Radden Keefe · 2018",h:"A hefty holiday read — “just right when you have plenty of time”",img:"assets/dualipa-say-nothing.png",u:"https://www.wikidata.org/wiki/Q85799870"},
+ {n:"Careless People",t:"2:31",s:151,k:"book",a:"memoir · Sarah Wynn-Williams · 2025",h:"A former Facebook director's inside story of Meta; a thick book finished on the beach",img:"assets/dualipa-careless-people.jpg",u:"https://www.wikidata.org/wiki/Q133305848"},
+ {n:"Normal People",t:"2:48",s:168,k:"book",a:"novel · Sally Rooney · 2018",h:"The benchmark adaptation: “the characters were exactly as I pictured them”",img:"assets/dualipa-normal-people.png",u:"https://www.wikidata.org/wiki/Q55360383"},
+ {n:"Never Let Me Go",t:"2:57",s:177,k:"book",a:"novel · Kazuo Ishiguro · 2005",h:"The book and its adaptation both raised",img:"assets/dualipa-never-let-me-go.jpg",u:"https://www.wikidata.org/wiki/Q951587"},
+ {n:"The Handmaid's Tale",t:"3:02",s:182,k:"book",a:"novel · Margaret Atwood · 1985",h:"“obsessed with both the book and the series”",img:"assets/dualipa-handmaids-tale.jpg",u:"https://www.wikidata.org/wiki/Q1541914"},
+ {n:"Bad Feminist",t:"3:24",s:204,k:"book",a:"essays · Roxane Gay · 2014",h:"Her pick for “the book that understood me best”",img:"assets/dualipa-bad-feminist.jpg",u:"https://www.wikidata.org/wiki/Q20311972"},
+ {n:"Noughts and Crosses",t:"3:51",s:231,k:"book",a:"YA series · Malorie Blackman",h:"The book that defined her childhood; characters Callum & Sephy",img:"assets/dualipa-noughts-crosses.jpg",u:"https://en.wikipedia.org/wiki/Noughts_%26_Crosses_(novel_series)"},
+ {n:"Martyr!",t:"4:21",s:261,k:"book",a:"novel · Kaveh Akbar · 2024",h:"A friend shoved it at her: “you have to read this”",img:"assets/dualipa-martyr.jpeg",u:"https://en.wikipedia.org/wiki/Martyr!"},
+ {n:"The Son of Man",t:"4:53",s:293,k:"book",a:"novel · Jean-Baptiste Del Amo · 2024",h:"“it could only exist as a book” — a book-club pick",img:"",u:"https://www.service95.com/books/the-son-of-man-jean-baptiste-del-amo"},
+ {n:"One Hundred Years of Solitude",t:"5:11",s:311,k:"book",a:"novel · Gabriel García Márquez · 1967",h:"A first edition given by a friend — “you only understand the magic of a first edition once it's in your hands”",img:"assets/dualipa-one-hundred-years.jpg",u:"https://www.wikidata.org/wiki/Q178869"},
+ {n:"A Little Life",t:"7:02",s:422,k:"book",a:"novel · Hanya Yanagihara · 2015",h:"“heartbreaking but beautiful” — a love story wound through the suffering",img:"assets/dualipa-a-little-life.jpg",u:"https://www.wikidata.org/wiki/Q20709044"}
 ];
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/'/g,"&#39;");
 const wrap = document.getElementById("cards");
@@ -181,18 +181,18 @@ function render(f) {
   wrap.innerHTML = shown.map(i => {
     const idx = ITEMS.indexOf(i) + 1;
     const shot = i.img
-      ? `<img src="${i.img}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;none&quot;>没找到封面</div>'">`
-      : `<div class="none">没找到封面</div>`;
+      ? `<img src="${i.img}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;none&quot;>No cover found</div>'">`
+      : `<div class="none">No cover found</div>`;
     return `<article class="card">
       <span class="num">${idx}</span>
       <div class="shot">${shot}<a class="ts" href="${YT}${i.s}s" target="_blank" rel="noopener">${i.t}</a></div>
       <h2><a href="${i.u}" target="_blank" rel="noopener">${esc(i.n)}</a></h2>
       <div class="attrs">${esc(i.a)}</div>
       <div class="hook">${esc(i.h)}</div>
-      <span class="kind ${i.k==="figure"?"fig":""}">${i.k==="book"?"书籍 book":"人物 figure"}</span>
+      <span class="kind ${i.k==="figure"?"fig":""}">${i.k==="book"?"book":"figure"}</span>
     </article>`;
   }).join("");
-  document.getElementById("count").textContent = `${shown.length} 张卡`;
+  document.getElementById("count").textContent = `${shown.length} cards`;
 }
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
   document.querySelectorAll(".tab").forEach(x => x.classList.remove("on"));

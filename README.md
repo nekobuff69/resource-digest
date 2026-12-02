@@ -4,7 +4,7 @@
 [![python](https://img.shields.io/badge/python-stdlib%20only-3776AB?logo=python&logoColor=white)](scripts/resolve.py)
 [![agents](https://img.shields.io/badge/works%20in-Hermes%20%C2%B7%20Claude%20Code%20%C2%B7%20Codex-111111)](#compatibility)
 
-> Turn YouTube videos, Bilibili videos and podcast episodes into digests of the resources they mention: books, films, music, art, people.
+> Turn YouTube videos and podcast episodes into digests of the resources they mention: books, films, music, art, people.
 
 Give it a link and keep watching. It comes back with a clickable list of everything the video mentioned, each entry linking to a canonical source and each timestamp jumping back to the second where it came up.
 
@@ -65,9 +65,6 @@ trigger on "digest this video: <url>".
 digest this video: https://youtu.be/…
 ```
 
-```
-digest this Bilibili video: https://www.bilibili.com/video/BV…
-```
 
 ```
 make a resource digest of this podcast episode: https://…
@@ -92,9 +89,9 @@ python scripts/resolve.py "Time Bandits" --type auto    # fast disambiguation pa
 ```
 Ingest ──────► Extract ──► Resolve & Verify ──► Deliver
 YouTube        entities    resolve.py:          content-only
-Bilibili 音频   + context   existence            HTML digest
-podcast RSS      clues     identity (≥2 attrs)  + memo
-yt-dlp→whisper   (delegate) states: verified/probable/ambiguous/rejected
+podcast RSS    + context   existence            HTML digest
+local files      clues     identity (≥2 attrs)  + memo
+yt-dlp→whisper (delegate)  states: verified/probable/ambiguous/rejected
 ```
 
 Verification rules:
@@ -107,7 +104,7 @@ Verification rules:
 
 ## Fits / doesn't fit
 
-**Fits:** interviews, documentaries, book-tube lists, film recs, gallery tours. Any source that names its references, on YouTube, Bilibili or in podcast RSS.
+**Fits:** interviews, documentaries, book-tube lists, film recs, gallery tours. Any source that names its references, on YouTube or in podcast RSS.
 
 **Doesn't fit:** hot-take rants with no entities, live streams without transcripts, or auditing whether the narrator's *claims* are true. The skill verifies that entities exist, not that the story about them does.
 
@@ -131,9 +128,8 @@ Verification rules:
 
 - Python 3.9+. The resolver is stdlib-only.
 - Transcript ingest: `ffmpeg`, `yt-dlp`, `whisper` (local ASR; warn the user first, it's minutes of compute per video)
-- Network: keyless endpoints throughout. Wikidata/OpenLibrary/Wikipedia may need `https_proxy`/`http_proxy` behind the GFW; Bilibili must be reached **direct**, because a proxy gets you a 403
-- No account credentials, ever. Bilibili runs through public audio + local ASR, so the skill never sees a cookie. The faster official-subtitle route uses a cookie you would have to volunteer yourself; it is documented as an opt-in with its risk rules, never a dependency
-- No API keys (`TMDB_API_KEY` / `DISCOGS_TOKEN` optional, for poster and discography depth)
+- Network: every resolver endpoint is keyless and normally reachable directly. If one times out on your network, export `https_proxy`/`http_proxy` and rerun
+- No account credentials, ever, and no API keys. `TMDB_API_KEY` / `DISCOGS_TOKEN` are optional, for poster and discography depth
 
 ## Skill contents
 
@@ -151,7 +147,7 @@ resource-digest/
 
 ## Provenance
 
-Distilled from the runs above: endpoint drift (Met v1 → v1.1, Google Books 429 → OpenLibrary as book source of record), rate limits (MusicBrainz ≤1 req/s, Discogs ~15/min anonymous), Bilibili's Referer rules, and the ASR-correction patterns. Every trap is written down in SKILL.md's Pitfalls instead of getting rediscovered.
+Distilled from the runs above: endpoint drift (Met v1 → v1.1, Google Books 429 → OpenLibrary as book source of record), rate limits (MusicBrainz ≤1 req/s, Discogs ~15/min anonymous), and the ASR-correction patterns. Every trap is written down in SKILL.md's Pitfalls instead of getting rediscovered.
 
 ## License
 
