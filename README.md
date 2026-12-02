@@ -28,9 +28,9 @@ Open them. These are the actual outputs:
 
 | Digest | Source | Result |
 |---|---|---|
-| [Dua Lipa — Literary i-Cons](demos/dualipa-literary-icons.html) | YouTube (7:52) | 14 items, all verified; 30 links live-checked |
-| [DnB Monolith](demos/dnb-monolith-digest.html) | 3 documentaries | 63 extracted → 59 kept: 58 verified · 1 flagged for your pick · 4 rejected |
-| [Darknet Diaries EP 182](demos/blackshades-digest.html) | Podcast RSS | 39 entities, all verified |
+| [Dua Lipa — Literary i-Cons](https://nekobuff69.github.io/resource-digest/demos/dualipa-literary-icons.html) | YouTube (7:52) | 14 items, all verified; 30 links live-checked |
+| [DnB Monolith](https://nekobuff69.github.io/resource-digest/demos/dnb-monolith-digest.html) | 3 documentaries | 63 extracted → 59 kept: 58 verified · 1 flagged for your pick · 4 rejected |
+| [Darknet Diaries EP 182](https://nekobuff69.github.io/resource-digest/demos/blackshades-digest.html) | Podcast RSS | 39 entities, all verified |
 
 ### The correction that proves the point
 
